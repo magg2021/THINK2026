@@ -192,6 +192,62 @@ Unlike traditional systems that MCP connects to, watsonx.data serves as the **un
 - **Governed by Default**: MCP enforces access controls, watsonx.data enforces data governance
 - **Context-Rich Responses**: watsonx.data returns not just data, but metadata, lineage, and quality metrics
 
+**watsonx.data MCP Server: Structured, Discoverable, Governed**
+
+The [watsonx.data MCP server](https://www.linkedin.com/pulse/introducing-watsonxdata-mcp-server-powering-data-rodrigo-andrade-qcoaf) represents a breakthrough in how agents interact with enterprise data platforms:
+
+*"With MCP, watsonx.data exposes its capabilities as structured, discoverable tools, allowing agents to dynamically understand what they can do and execute actions in a governed way."*
+
+**What This Means in Practice:**
+
+1. **Dynamic Capability Discovery**
+   - Agents don't need pre-programmed knowledge of watsonx.data's features
+   - The MCP server exposes available tools and their parameters automatically
+   - As watsonx.data evolves, agents instantly gain access to new capabilities
+   - **Self-documenting interface**: Agents understand what's possible without human intervention
+
+2. **Structured Tool Execution**
+   - Each watsonx.data capability is exposed as a well-defined tool
+   - Clear input parameters and expected outputs
+   - Type safety and validation built into the protocol
+   - **Agents know exactly how to use each tool correctly**
+
+3. **Governed Action Execution**
+   - Every agent action through MCP is authenticated and authorized
+   - Fine-grained permissions: agents can only execute what they're allowed to
+   - Complete audit trail of all data access and operations
+   - **Governance is enforced at the protocol level, not as an afterthought**
+
+**The Power of Discoverability:**
+
+Traditional integrations require developers to:
+- Read documentation
+- Write custom code for each capability
+- Update code when APIs change
+- Handle errors and edge cases manually
+
+With the watsonx.data MCP server, agents:
+- **Discover** available tools automatically
+- **Understand** parameters and constraints through structured metadata
+- **Execute** actions with built-in validation
+- **Adapt** to new capabilities without code changes
+
+**Example: Agent Discovering watsonx.data Capabilities**
+
+```
+Agent: "What can I do with watsonx.data?"
+MCP Server Response:
+  - query_data: Execute SQL queries across data sources
+  - get_schema: Retrieve table and column metadata
+  - check_data_quality: Run data quality validations
+  - get_lineage: Trace data origin and transformations
+  - create_view: Define virtual data views
+  [Each with detailed parameters, permissions, and usage examples]
+
+Agent: "I need customer purchase history for analysis"
+MCP Server: [Validates permissions, executes query_data tool, returns governed results]
+```
+
 **The Integration Story:**
 ```
 Agent → Orchestrator → Remote MCP Layer → watsonx.data MCP Server → watsonx.data

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Teaching Script — HR Multi-Agent + Confluent</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:-apple-system,"Segoe UI",system-ui,sans-serif;
+    font-size:14px;line-height:1.65;
+    background:#f7f8fa;color:#1f2328;
+    padding:32px 20px 56px;
+  }
+  .page{max-width:820px;margin:0 auto;}
+
+  .cover{
+    background:linear-gradient(135deg,#1a56db 0%,#3b82d4 100%);
+    border-radius:12px;padding:36px 40px;margin-bottom:28px;color:#fff;
+  }
+  .cover .eyebrow{
+    font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;
+    font-weight:700;opacity:0.8;margin-bottom:10px;
+  }
+  .cover h1{font-size:1.7rem;font-weight:800;line-height:1.2;margin-bottom:10px;}
+  .cover .meta{font-size:0.82rem;opacity:0.85;display:flex;gap:24px;flex-wrap:wrap;margin-top:16px;}
+
+  .toc{
+    background:#fff;border:1px solid #e5e7eb;border-radius:10px;
+    padding:18px 22px;margin-bottom:28px;
+  }
+  .toc h3{font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:#57606a;margin-bottom:12px;}
+  .toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;}
+  .toc-item{font-size:0.82rem;color:#57606a;padding:3px 0;border-bottom:1px dotted #e5e7eb;}
+  .toc-item span{color:#3b82d4;font-weight:700;margin-right:6px;}
+
+  .section{margin-bottom:28px;}
+  .section-head{
+    display:flex;align-items:center;gap:12px;
+    margin-bottom:14px;padding-bottom:10px;
+    border-bottom:2px solid #e5e7eb;
+  }
+  .section-num{
+    width:34px;height:34px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:0.85rem;font-weight:800;flex-shrink:0;color:#fff;
+  }
+  .section-head h2{font-size:1.05rem;font-weight:700;color:#1f2328;margin:0;}
+  .section-head .timing{
+    margin-left:auto;font-size:0.72rem;font-weight:600;
+    color:#57606a;white-space:nowrap;
+    background:#f7f8fa;border:1px solid #e5e7eb;
+    border-radius:20px;padding:3px 10px;
+  }
+
+  .beat{
+    background:#fff;border:1px solid #e5e7eb;border-radius:8px;
+    margin-bottom:10px;overflow:hidden;
+  }
+  .beat-header{
+    display:flex;align-items:center;gap:10px;
+    padding:9px 14px;background:#f7f8fa;border-bottom:1px solid #e5e7eb;
+  }
+  .beat-tag{
+    font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;
+    padding:2px 8px;border-radius:20px;flex-shrink:0;
+  }
+  .tag-hook{background:#fef3c7;color:#92400e;}
+  .tag-explain{background:#eff6ff;color:#1a3d6d;}
+  .tag-demo{background:#f3e8ff;color:#4c1d95;}
+  .tag-story{background:#ecfdf5;color:#065f46;}
+  .tag-probe{background:#fff1f2;color:#9f1239;}
+  .tag-bridge{background:#fff7ed;color:#9a3412;}
+  .tag-antipattern{background:#fdf2f8;color:#701a75;}
+  .tag-close{background:#f0fdf4;color:#14532d;}
+  .beat-header .beat-title{font-size:0.82rem;font-weight:600;color:#1f2328;}
+  .beat-header .beat-time{margin-left:auto;font-size:0.68rem;color:#57606a;white-space:nowrap;}
+  .beat-body{padding:12px 16px 14px;}
+
+  .speaker{
+    font-size:0.9rem;line-height:1.7;color:#1f2328;
+    border-left:3px solid #3b82d4;
+    padding:0 0 0 12px;margin-bottom:10px;
+  }
+  .speaker em{font-style:italic;color:#57606a;}
+
+  .pointer{
+    font-size:0.78rem;color:#57606a;
+    border-left:3px solid #e97020;
+    padding:5px 10px;
+    background:#fff7ed;border-radius:0 6px 6px 0;
+    margin-bottom:8px;
+  }
+  .pointer strong{color:#9a3412;}
+
+  .points{padding-left:18px;margin-bottom:0;}
+  .points li{font-size:0.82rem;margin-bottom:5px;color:#1f2328;}
+  .points li strong{color:#1a3d6d;}
+
+  .qa{
+    background:#fafafa;border:1px solid #e5e7eb;
+    border-radius:6px;padding:10px 14px;margin-bottom:8px;
+  }
+  .qa .q{font-size:0.82rem;font-weight:700;color:#9f1239;margin-bottom:4px;}
+  .qa .a{font-size:0.82rem;color:#1f2328;line-height:1.6;}
+
+  .summary-bar{
+    background:#1f2328;color:#fff;border-radius:8px;
+    padding:14px 18px;font-size:0.82rem;line-height:1.6;
+    margin-top:12px;
+  }
+  .summary-bar strong{color:#93c5fd;}
+
+  .pace-table{width:100%;border-collapse:collapse;font-size:0.78rem;}
+  .pace-table th{
+    background:#f7f8fa;text-align:left;padding:7px 10px;
+    border:1px solid #e5e7eb;color:#57606a;font-weight:700;
+  }
+  .pace-table td{padding:7px 10px;border:1px solid #e5e7eb;vertical-align:top;}
+  .pace-table tr:nth-child(even) td{background:#fafafa;}
+
+  .footer{
+    margin-top:40px;padding-top:12px;
+    border-top:1px solid #e5e7eb;
+    text-align:center;font-size:0.7rem;color:#57606a;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">Presenter Script · Architecture Education</div>
+    <h1>Building AI Agents with Event-Driven Data:<br>HR Use Case with IBM + Confluent</h1>
+    <div class="meta">
+      <span>⏱ 30-min version &amp; 60-min workshop variant</span>
+      <span>🎯 Audience: architects, pre-sales, technical leaders</span>
+      <span>📐 Uses: HR Multi-Agent + Confluent architecture diagram</span>
+    </div>
+  </div>
+
+  <div class="toc">
+    <h3>Script Sections</h3>
+    <div class="toc-grid">
+      <div class="toc-item"><span>1</span>Opening hook &amp; framing</div>
+      <div class="toc-item"><span>2</span>The mental model</div>
+      <div class="toc-item"><span>3</span>Walk the architecture — agents layer</div>
+      <div class="toc-item"><span>4</span>Walk the architecture — MCP + API Connect</div>
+      <div class="toc-item"><span>5</span>Walk the architecture — Confluent event bus</div>
+      <div class="toc-item"><span>6</span>Why both? The combined pattern</div>
+      <div class="toc-item"><span>7</span>Anti-patterns to name and avoid</div>
+      <div class="toc-item"><span>8</span>Decision tree live exercise</div>
+      <div class="toc-item"><span>9</span>IBM positioning &amp; close</div>
+      <div class="toc-item"><span>Q</span>Anticipated audience questions</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num" style="background:#1a56db;">1</div>
+      <h2>Opening Hook &amp; Framing</h2>
+      <div class="timing">⏱ 3 min</div>
+    </div>
+    <div class="beat">
+      <div class="beat-header">
+        <span class="beat-tag tag-hook">Hook</span>
+        <span class="beat-title">Start with the tension</span>
+        <span class="beat-time">~90 sec</span>
+      </div>
+      <div class="beat-body">
+        <div class="speaker">
+          "Let me start with a question I get in almost every architecture conversation:<br><br>
+          <em>'We have Confluent. We also have API Connect. Which one should our AI agents use?'</em><br><br>
+          And my answer is always the same: that's the wrong question. They are not competing for the same job.
+          Today I want to give you a mental model that makes that obvious — and then we'll walk through a real HR use case so you can see both working together."
+        </div>
+      </div>
+    </div>
+    <div class="beat">
+      <div class="beat-header">
+        <span class="beat-tag tag-explain">Explain</span>
+        <span class="beat-title">Set the scope</span>
+        <span class="beat-time">~60 sec</span>
+      </div>
+      <div class="beat-body">
+        <div class="speaker">
+          "The diagram in front of us is an HR scenario — an employee manager asking an AI agent to handle something: onboard a new hire, approve leave, update a policy.
+          By the end of this walk-through you'll see three distinct layers doing three different jobs,
+          and you'll understand exactly where Confluent fits and why it makes the whole system dramatically more scalable."
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num" style="background:#7c5cd8;">2</div>
+      <h2>The Mental Model — Front Door vs Nervous System</h2>
+      <div class="timing">⏱ 4 min</div>
+    </div>
+    <div class="beat">
+      <div class="beat-header">
+        <span class="beat-tag tag-explain">Explain</span>
+        <span class="beat-title">Two sentences to remember</span>
+      </div>
+      <div class="beat-body">
+        <div class="speaker">
+          "Before we touch the diagram, here are the only two sentences you need to lock in:<br><br>
+          <strong>API Connect is the front door.</strong> It governs: 'Who is allowed to ask for this, and are they within their limits?'<br><br>
+          <strong>Confluent is the nervous system.</strong> It propagates: 'Something happened — who else needs to know?'<br><br>
+          API Connect is about <em>asking for something</em>.
+          Confluent is about <em>something happening</em>.
+          The HR agent does both in a single workflow."
+        </div>
+        <ul class="points">
+          <li><strong>API Connect examples:</strong> Create employee record, get org chart, submit leave request</li>
+          <li><strong>Confluent examples:</strong> Employee onboarded, leave approved, role changed, offboarding initiated</li>
+          <li>One is a question. The other is a fact that occurred.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num" style="background:#7c5cd8;">3</div>
+      <h2>Walk the Architecture — Agents Layer</h2>
+      <div class="timing">⏱ 5 min</div>
+    </div>
+    <div class="beat">
+      <div class="beat-header">
+        <span class="beat-tag tag-demo">Diagram walk</span>
+        <span class="beat-title">Left side of the diagram</span>
+      </div>
+      <div class="beat-body">
+        <div class="pointer"><strong>Point to:</strong> Employee Manager → Unified chat → Orchestrator agent → HR agent (purple dashed zone)</div>
+        <div class="speaker">
+          "Start on the far left. This is the human — an employee manager who just wants to get something done.
+          They don't open Workday. They don't file a ServiceNow ticket. They just type into a unified chat interface — think of it as watsonx Orchestrate.
+          <br><br>
+          Their message goes to an Orchestrator agent. The Orchestrator's job is to figure out: 'Which specialist agent handles this?'
+          For an HR request — onboarding, leave, policy, benefits — it routes to the HR agent.
+          <br><br>
+          The HR agent is the one that knows the domain. It understands intent, it can ask clarifying questions, and — critically — it knows which tools it needs to call."
+        </div>
+        <ul class="points">
+          <li>This is <strong>IBM watsonx Orchestrate</strong> — multi-agent orchestration with specialist agents per domain</li>
+          <li>The agent layer is <em>synchronous from the employee's perspective</em> — they get a response</li>
+          <li>The dashed purple border = "agents think" — reasoning and planning happen here before any system is touched</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num" style="background:#1f2328;">4</div>
+      <h2>Walk the Architecture — MCP Layer &amp; API Connect</h2>
+      <div class="timing">⏱ 5 min</div>
+    </div>
+    <div class="beat">
+      <div class="beat-header">
+        <span class="beat-tag tag-demo">Diagram walk</span>
+        <span class="beat-title">Remote MCP layer</span>
+      </div>
+      <div class="beat-body">
+        <div class="pointer"><strong>Point to:</strong> HR Agent → Remote MCP Layer (black box)</div>
+        <div class="speaker">
+          "The HR agent doesn't call Workday directly. It calls the Remote MCP layer — the Model Context Protocol layer.
+          Think of MCP as a standardized tool registry. The agent says: 'I need to create an employee record.'
+          MCP translates that intent into the right API call, to the right backend, with the right parameters.
+          <br><br>
+          This is what makes agents portable. You can swap backends, add new tools, or extend to new systems without retraining the agent."
+        </div>
+      </div>
+    </div>
+    <div class="beat">
+      <div class="beat-header">
+        <span class="beat-tag tag-demo">Diagram walk</span>
+        <span class="beat-title">IBM API Connect — the front door</span>
+      </div>
+      <div class="beat-body">
+        <div class="pointer"><strong>Point to:</strong> Remote MCP → IBM API Connect → SharePoint / ServiceNow / Workday</div>
+        <div class="speaker">
+          "Every tool call from MCP flows through IBM API Connect before it reaches a backend system.
+          API Connect is not just a proxy — it's the governance layer.
+          <br><br>
+          It validates OAuth tokens. It enforces rate limits — so the agent can't accidentally hammer Workday with a thousand API calls.
+          It logs every call for audit. It routes to the right backend service.
+          And it sends an immediate, synchronous response back up the chain — which is what the manager sees as the agent's reply.
+          <br><br>
+          This is the <em>front door</em>. Access is controlled, governed, and observable."
+        </div>
+        <ul class="points">
+          <li>OAuth / JWT validation on every call</li>
+          <li>Rate limiting protects backend systems from agent-driven spikes</li>
+          <li>Analytics — you can see exactly what your agents are calling and how often</li>
+          <li>Developer portal — expose these APIs to other teams safely</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num" style="background:#e97020;">5</div>
+      <h2>Walk the Architecture — Confluent Event Bus</h2>
+      <div class="timing">⏱ 7 min</div>
+    </div>
+    <div class="beat">
+      <div class="beat-header">
+        <span class="beat-tag tag-explain">Explain</span>
+        <span class="beat-title">The moment the event is born</span>
+      </div>
+      <div class="beat-body">
+        <div class="pointer"><strong>Point to:</strong> Enterprise data &amp; actions → down arrow → Confluent event bus</div>
+        <div class="speaker">
+          "Now here is where the story gets really interesting — and where most architecture conversations stop too early.
+          <br><br>
+          The HR agent submitted a request to onboard a new employee. Workday accepted it. The API returned a 201 Created.
+          The agent told the manager: 'Done.'
+          <br><br>
+          But is the enterprise actually done? Not even close.
+          IT needs to provision a laptop and accounts. Payroll needs to set up the salary schedule.
+          The employee needs a welcome email. Compliance needs an audit trail.
+          The data warehouse needs to update headcount.
+          The ML model that predicts attrition needs a new data point.
+          <br><br>
+          If you hard-wire all of that into the API call, you've created a fragile, tightly-coupled monster that breaks every time one downstream system is slow or offline.
+          <br><br>
+          <strong>This is exactly what Confluent solves.</strong>"
+        </div>
+      </div>
+    </div>
+    <div class="beat">
+      <div class="beat-header">
+        <span class="beat-tag tag-demo">Diagram walk</span>
+        <span class="beat-title">Topics and fan-out consumers</span>
+      </div>
+      <div class="beat-body">
+        <div class="pointer"><strong>Point to:</strong> Kafka topic pills → 6 consumer cards</div>
+        <div class="speaker">
+          "Once the core HR action completes, a single event is published to a Kafka topic — <strong>employee-onboarded</strong>.
+          That event sits in the topic. It doesn't care who consumes it or when.
+          ServiceNow subscribes and automatically creates the IT provisioning ticket — in its own time.
+          Workday subscribes and updates the org hierarchy. The notifications service fires the welcome email.
+          The analytics pipeline writes to the data lake. The compliance service stores the event for replay.
+          The ML feature store updates its workforce model.
+          <br><br>
+          Six consumers. One event. Zero coupling between them.
+          If the analytics pipeline is down for an hour, it replays the event when it comes back.
+          The other five consumers were completely unaffected."
+        </div>
+        <ul class="points">
+          <li><strong>Fan-out:</strong> one publish, N independent consumers — natural in Kafka, painful to engineer in APIs</li>
+          <li><strong>Replay:</strong> consumers can re-read events from any point in time — critical for audits and onboarding new consumers</li>
+          <li><strong>Decoupling:</strong> add a new consumer without changing anything upstream</li>
+          <li><strong>Buffering:</strong> a slow or offline consumer catches up when it recovers — no lost events, no cascading failure</li>
+          <li><strong>Schema Registry:</strong> Confluent enforces event schema contracts at publish time</li>
+        </ul>
+      </div>
+    </div>
+    <div class="beat">
+      <div class="beat-header">
+        <span class="beat-tag tag-story">Analogy</span>
+        <span class="beat-title">The newspaper vs the phone call</span>
+      </div>
+      <div class="beat-body">
+        <div class="speaker">
+          "Here's an analogy I like. An API call is like a phone call — you dial a specific number, you need the other party to answer, you wait for a response.
+          <br><br>
+          A Kafka event is like publishing a newspaper. You print the edition once. Anyone who subscribes picks it up.
+          People who are travelling that day buy it at the airport tomorrow. A library archives it forever.
+          Nobody needed to be home when you published it.
+          <br><br>
+          The HR agent makes phone calls through API Connect. And then it publishes a newspaper through Confluent."
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num" style="background:#3b82d4;">6</div>
+      <h2>Why Both? The Combined Pattern Explained</h2>
+      <div class="timing">⏱ 4 min</div>
+    </div>
+    <div class="beat">
+      <div class="beat-header">
+        <span class="beat-tag tag-explain">Explain</span>
+        <span class="beat-title">The full HR workflow in one breath</span>
+      </div>
+      <div class="beat-body">
+        <div class="speaker">
+          "Let me give you the complete flow in one pass.<br><br>
+          One: Manager types 'Onboard Jamie Chen starting Monday' into the chat.<br>
+          Two: Orchestrator routes to the HR agent. HR agent reasons: I need to call three tools — create the employee in Workday, create the onboarding ticket in ServiceNow, upload the offer letter to SharePoint.<br>
+          Three: Each tool call flows through Remote MCP → IBM API Connect → backend system. All three calls are synchronous, governed, and logged.<br>
+          Four: The agent gets three success responses. It tells the manager: 'Jamie Chen has been onboarded. IT ticket created, offer letter filed.'<br>
+          Five: Simultaneously, the HR system publishes an <strong>employee-onboarded</strong> event to Confluent. Every downstream system — payroll, notifications, analytics, compliance — reacts independently, at its own pace, with full replay guarantees.<br><br>
+          The manager got their answer in under ten seconds. The enterprise ecosystem spent the next few minutes quietly catching up — with no fragility, no coupling, no manual handoffs."
+        </div>
+        <div class="summary-bar">
+          <strong>One-sentence executive summary:</strong> API Connect governs what the agent is allowed to ask — Confluent ensures the enterprise reacts to what the agent accomplished.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 7 -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num" style="background:#701a75;">7</div>
+      <h2>Anti-Patterns to Name and Avoid</h2>
+      <div class="timing">⏱ 3 min</div>
+    </div>
+    <div class="beat">
+      <div class="beat-header">
+        <span class="beat-tag tag-antipattern">Anti-pattern 1</span>
+        <span class="beat-title">Using Kafka for the agent's synchronous tool calls</span>
+      </div>
+      <div class="beat-body">
+        <div class="speaker">
+          "Someone will ask: 'Why doesn't the HR agent just publish to Kafka and let Workday consume it?'
+          Because the agent needs an answer — right now — so it can tell the manager.
+          Kafka is fire-and-forget. If Workday rejects the event, the agent has no way to know.<br><br>
+          <strong>Rule:</strong> If the caller needs an immediate transactional response, use API Connect. Don't try to build request/response patterns on Kafka."
+        </div>
+      </div>
+    </div>
+    <div class="beat">
+      <div class="beat-header">
+        <span class="beat-tag tag-antipattern">Anti-pattern 2</span>
+        <span class="beat-title">Using API Connect for broad downstream fan-out</span>
+      </div>
+      <div class="beat-body">
+        <div class="speaker">
+          "The opposite mistake: the agent calls API Connect, which calls six downstream systems in sequence.
+          Now you've created a synchronous chain. If ServiceNow is slow, the manager waits.
+          If the analytics pipeline is down, the whole onboarding fails.
+          And when you add a seventh consumer next quarter, you have to change the API mediator.<br><br>
+          <strong>Rule:</strong> If multiple independent systems need to react to an event, use Confluent."
+        </div>
+      </div>
+    </div>
+    <div class="beat">
+      <div class="beat-header">
+        <span class="beat-tag tag-antipattern">Anti-pattern 3</span>
+        <span class="beat-title">Forcing an either/or choice</span>
+      </div>
+      <div class="beat-body">
+        <div class="speaker">
+          "The most common mistake in architecture reviews: 'We're an event-driven shop — everything goes through Kafka.'
+          Or: 'We've standardised on API Connect — Kafka is redundant.'
+          Both are wrong.
+          The HR use case needs synchronous API governance <em>and</em> asynchronous event propagation.
+          Any architecture that forces you to choose one is artificially limiting."
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 8 -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num" style="background:#065f46;">8</div>
+      <h2>Decision Tree Live Exercise</h2>
+      <div class="timing">⏱ 5 min (workshop only)</div>
+    </div>
+    <div class="beat">
+      <div class="beat-header">
+        <span class="beat-tag tag-probe">Audience exercise</span>
+        <span class="beat-title">Classify these HR scenarios together</span>
+      </div>
+      <div class="beat-body">
+        <div class="speaker">"For each scenario: API Connect, Confluent, or both? And why."</div>
+        <ul class="points" style="margin-top:8px;">
+          <li><strong>Scenario A:</strong> The HR agent looks up an employee's current salary band before approving a pay increase. <em>(Answer: API Connect — synchronous read, immediate response needed)</em></li>
+          <li><strong>Scenario B:</strong> An employee resigns. Payroll stops salary. IT revokes access. Employee gets an offboarding guide. Compliance logs it. <em>(Answer: Confluent — one offboarding-initiated event, four independent consumers)</em></li>
+          <li><strong>Scenario C:</strong> The HR agent processes an annual performance review submission, gives immediate confirmation, and triggers downstream rewards, L&amp;D, and compensation review. <em>(Answer: Both — API Connect for synchronous submission, Confluent for the downstream ecosystem)</em></li>
+        </ul>
+        <div class="pointer"><strong>Debrief tip:</strong> Scenario C is the most common real-world pattern. Most enterprise HR flows have a synchronous entry point and asynchronous downstream reactions.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 9 -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num" style="background:#1a56db;">9</div>
+      <h2>IBM Positioning &amp; Close</h2>
+      <div class="timing">⏱ 3 min</div>
+    </div>
+    <div class="beat">
+      <div class="beat-header">
+        <span class="beat-tag tag-bridge">IBM bridge</span>
+        <span class="beat-title">How the IBM portfolio fits</span>
+      </div>
+      <div class="beat-body">
+        <div class="speaker">
+          "<strong>IBM watsonx Orchestrate</strong> provides the multi-agent layer — Orchestrator and specialist agents, reasoning, tool planning, natural language.<br><br>
+          <strong>Model Context Protocol</strong> makes agents tool-agnostic. The HR agent doesn't need to know how Workday's API works.<br><br>
+          <strong>IBM API Connect</strong> governs every synchronous tool call — enforcing policy, logging, rate limiting.<br><br>
+          <strong>Confluent</strong> — partnered with IBM — is the event streaming nervous system. After the agent acts, Confluent distributes the resulting event to the enterprise ecosystem.<br><br>
+          And underpinning all of it: <strong>watsonx.data</strong> and <strong>IBM Knowledge Catalog</strong> — ensuring the data the agents read, and the event payloads they produce, are AI-ready, governed, and trusted."
+        </div>
+      </div>
+    </div>
+    <div class="beat">
+      <div class="beat-header">
+        <span class="beat-tag tag-close">Close</span>
+        <span class="beat-title">Leave-behind message</span>
+      </div>
+      <div class="beat-body">
+        <div class="speaker">
+          "Here is the single idea I want you to leave with:<br><br>
+          An AI agent that can only make synchronous API calls is a smart assistant.
+          An AI agent that also publishes events to Confluent becomes a first-class actor in your enterprise event ecosystem — triggering processes, updating systems, and feeding AI models, all without fragile point-to-point integrations.<br><br>
+          The front door gets you in. The nervous system keeps the whole body moving.<br><br>
+          Questions?"
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q&A -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num" style="background:#57606a;">Q</div>
+      <h2>Anticipated Audience Questions</h2>
+      <div class="timing">Reference sheet</div>
+    </div>
+    <div class="qa">
+      <div class="q">Q: Can't watsonx Orchestrate call Kafka directly without API Connect?</div>
+      <div class="a">A: Technically yes, but you lose OAuth enforcement, rate limiting, audit logging, and developer portal discoverability. API Connect ensures the agent never bypasses policy and decouples the agent from backend URL changes.</div>
+    </div>
+    <div class="qa">
+      <div class="q">Q: What if a Kafka consumer fails? Does the employee end up in a broken state?</div>
+      <div class="a">A: No. The event is retained in the topic with configurable retention. When the consumer recovers, it replays from where it left off. The core HR transaction (the API Connect call to Workday) already succeeded — downstream consumer failures are isolated.</div>
+    </div>
+    <div class="qa">
+      <div class="q">Q: We already have an ESB / MQ. Why Confluent?</div>
+      <div class="a">A: Traditional MQ is point-to-point. Once consumed, the message is gone. Confluent is a distributed log — events are retained, replayable, and consumable by any number of independent consumers simultaneously. For AI use cases needing ML feature stores, audit trails, and analytics alongside operational consumers, the log model is materially better.</div>
+    </div>
+    <div class="qa">
+      <div class="q">Q: How does MCP know which backend to route to?</div>
+      <div class="a">A: MCP servers expose named tools with descriptions. The agent selects the right tool based on intent. The MCP server holds the routing logic. API Connect governs that outbound call. The agent is abstracted from backend specifics entirely.</div>
+    </div>
+    <div class="qa">
+      <div class="q">Q: What governs the event schema published to Confluent?</div>
+      <div class="a">A: Confluent Schema Registry enforces Avro, Protobuf, or JSON Schema contracts at publish time. Producers that attempt to publish a non-conforming event are rejected before it enters the topic — the event-layer equivalent of API contract governance in API Connect.</div>
+    </div>
+    <div class="qa">
+      <div class="q">Q: Is this pattern only for HR?</div>
+      <div class="a">A: No. The same three-layer pattern applies to banking onboarding, insurance claims, retail order processing, and telecom network events. HR is the teaching vehicle — the architecture is domain-agnostic.</div>
+    </div>
+  </div>
+
+  <!-- Pace guide -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num" style="background:#3b82d4;">⏱</div>
+      <h2>Session Pace Guide</h2>
+    </div>
+    <table class="pace-table">
+      <thead>
+        <tr><th>Section</th><th>30-min version</th><th>60-min workshop</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1 — Opening hook</td><td>3 min</td><td>4 min</td></tr>
+        <tr><td>2 — Mental model</td><td>4 min</td><td>6 min</td></tr>
+        <tr><td>3 — Agents layer walk</td><td>4 min</td><td>6 min</td></tr>
+        <tr><td>4 — MCP + API Connect walk</td><td>4 min</td><td>7 min</td></tr>
+        <tr><td>5 — Confluent event bus walk</td><td>6 min</td><td>9 min</td></tr>
+        <tr><td>6 — Why both? Combined pattern</td><td>4 min</td><td>6 min</td></tr>
+        <tr><td>7 — Anti-patterns</td><td>3 min</td><td>5 min</td></tr>
+        <tr><td>8 — Decision tree exercise</td><td><em>Skip</em></td><td>8 min</td></tr>
+        <tr><td>9 — IBM positioning + close</td><td>2 min</td><td>4 min</td></tr>
+        <tr><td>Q&amp;A</td><td>— (use Q sheet)</td><td>5 min</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>30 min</strong></td><td><strong>60 min</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+<div class="footer">Made with IBM Bob &nbsp;·&nbsp; THINK 2026 / HR-UseCase-Confluent/</div>
+</body>
+</html>

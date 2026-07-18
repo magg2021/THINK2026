@@ -1,0 +1,91 @@
+<mxfile host="app.diagrams.net" agent="GPT-5.6 Thinking">
+  <diagram id="hr-termination-architecture" name="Page-1">
+    <mxGraphModel dx="1605" dy="592" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="orchestrator" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1EDFF;strokeColor=#B6A8FF;fontColor=#222222;align=center;verticalAlign=middle;fontSize=14;" value="HR Termination&lt;br&gt;Coordinator Agent&lt;br&gt;(Orchestrator)" vertex="1">
+          <mxGeometry height="80" width="180" x="700" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="hris" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1EDFF;strokeColor=#B6A8FF;fontColor=#222222;align=center;verticalAlign=middle;fontSize=13;" value="HRIS Agent (Workday / SAP SF)" vertex="1">
+          <mxGeometry height="55" width="210" x="90" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="iam" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1EDFF;strokeColor=#B6A8FF;fontColor=#222222;align=center;verticalAlign=middle;fontSize=13;" value="IAM Agent (Okta / AD / SSO / MFA)" vertex="1">
+          <mxGeometry height="55" width="210" x="330" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="crm" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1EDFF;strokeColor=#B6A8FF;fontColor=#222222;align=center;verticalAlign=middle;fontSize=13;" value="CRM Agent (Salesforce)" vertex="1">
+          <mxGeometry height="55" width="190" x="570" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="document" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1EDFF;strokeColor=#B6A8FF;fontColor=#222222;align=center;verticalAlign=middle;fontSize=13;" value="Document Agent&lt;br&gt;(SharePoint / Box)" vertex="1">
+          <mxGeometry height="55" width="200" x="790" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="asset" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1EDFF;strokeColor=#B6A8FF;fontColor=#222222;align=center;verticalAlign=middle;fontSize=13;" value="Asset Agent (ServiceNow / Asset Mgmt)" vertex="1">
+          <mxGeometry height="55" width="220" x="1020" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="payroll" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1EDFF;strokeColor=#B6A8FF;fontColor=#222222;align=center;verticalAlign=middle;fontSize=13;" value="Payroll &amp; Benefits Agent" vertex="1">
+          <mxGeometry height="55" width="190" x="1270" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="compliance" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1EDFF;strokeColor=#B6A8FF;fontColor=#222222;align=center;verticalAlign=middle;fontSize=13;" value="Compliance &amp; Audit Agent" vertex="1">
+          <mxGeometry height="55" width="200" x="1490" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="workday" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1EDFF;strokeColor=#B6A8FF;fontColor=#222222;align=center;verticalAlign=middle;fontSize=13;" value="Workday (HRIS)" vertex="1">
+          <mxGeometry height="45" width="150" x="120" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="salesforce" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1EDFF;strokeColor=#B6A8FF;fontColor=#222222;align=center;verticalAlign=middle;fontSize=13;" value="Salesforce (CRM)" vertex="1">
+          <mxGeometry height="45" width="150" x="590" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="sharepoint" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1EDFF;strokeColor=#B6A8FF;fontColor=#222222;align=center;verticalAlign=middle;fontSize=13;" value="SharePoint (Knowledge / Docs)" vertex="1">
+          <mxGeometry height="45" width="190" x="795" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="servicenow" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1EDFF;strokeColor=#B6A8FF;fontColor=#222222;align=center;verticalAlign=middle;fontSize=13;" value="ServiceNow (ITSM / Assets)" vertex="1">
+          <mxGeometry height="45" width="200" x="1030" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="provider" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1EDFF;strokeColor=#B6A8FF;fontColor=#222222;align=center;verticalAlign=middle;fontSize=13;" value="Payroll / Benefits Provider" vertex="1">
+          <mxGeometry height="45" width="190" x="1270" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="audit" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1EDFF;strokeColor=#B6A8FF;fontColor=#222222;align=center;verticalAlign=middle;fontSize=13;" value="Audit Log / GRC Platform" vertex="1">
+          <mxGeometry height="45" width="190" x="1495" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="orchestrator" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeColor=#555555;" target="hris">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="orchestrator" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeColor=#555555;" target="iam">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="orchestrator" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeColor=#555555;" target="crm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="orchestrator" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeColor=#555555;" target="document">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="orchestrator" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeColor=#555555;" target="asset">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="orchestrator" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeColor=#555555;" target="payroll">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="orchestrator" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeColor=#555555;" target="compliance">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="hris" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeColor=#555555;" target="workday">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="crm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeColor=#555555;" target="salesforce">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="document" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeColor=#555555;" target="sharepoint">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="asset" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeColor=#555555;" target="servicenow">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="payroll" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeColor=#555555;" target="provider">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="compliance" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeColor=#555555;" target="audit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

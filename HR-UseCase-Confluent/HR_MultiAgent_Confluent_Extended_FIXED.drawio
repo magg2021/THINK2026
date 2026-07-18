@@ -1,0 +1,226 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="hr-confluent-fixed" name="HR Multi-Agent + Confluent">
+    <mxGraphModel dx="3873" dy="838" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#f4f4f4;strokeColor=#d0d0d0;strokeWidth=1;fontSize=22;fontColor=#111111;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;HR offboarding multi-agent workflow with Confluent event streaming&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Governed agent actions plus async HR events for downstream systems, audit, analytics and AI-ready data&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="1180" x="35" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#fff3ec;strokeColor=#e97020;strokeWidth=2;fontSize=14;fontColor=#a34400;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Confluent flavor added&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Kafka topics publish HR events once and allow many systems to react asynchronously.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="300" x="1240" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="side_agentops" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#e8f3ff;strokeColor=#161616;strokeWidth=2;fontSize=13;fontColor=#111111;align=center;verticalAlign=middle;spacing=8;rotation=-90;" value="&lt;b&gt;AgentOps&lt;/b&gt;&lt;br&gt;governance&lt;br&gt;observability" vertex="1">
+          <mxGeometry height="320" width="48" x="10" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="agents_think" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=13;fontColor=#444444;align=center;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;" value="AGENTS THINK" vertex="1">
+          <mxGeometry height="30" width="140" x="1140" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="mcp_conn" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=13;fontColor=#444444;align=center;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;" value="MCP CONNECTS" vertex="1">
+          <mxGeometry height="30" width="140" x="1385" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="systems_rec" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=13;fontColor=#444444;align=center;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;" value="SYSTEMS OF RECORD" vertex="1">
+          <mxGeometry height="30" width="150" x="1378" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="events_move" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=13;fontColor=#e97020;align=center;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;" value="EVENTS STREAM" vertex="1">
+          <mxGeometry height="30" width="150" x="1378" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="employee" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ffffff;strokeWidth=2;fontSize=14;fontColor=#111111;align=center;verticalAlign=middle;spacing=8;" value="👤&lt;br&gt;&lt;b&gt;EMPLOYEE / HR MANAGER&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;&lt;i&gt;initiates offboarding request&lt;/i&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="220" x="130" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="chat" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#f4f4f4;strokeColor=#d0d0d0;strokeWidth=2;fontSize=16;fontColor=#111111;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;UNIFIED CHAT INTERFACE&lt;/b&gt;&lt;br&gt;Teams / Slack / Web Portal" vertex="1">
+          <mxGeometry height="90" width="350" x="550" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e_user_chat" edge="1" parent="1" source="employee" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#555555;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;fontSize=12;fontStyle=2;" target="chat" value="Direct report terminate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="orchestrator" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#183a99;strokeColor=#0f62fe;strokeWidth=3;fontSize=16;fontColor=#ffffff;align=center;verticalAlign=middle;spacing=8;" value="⚙️ &lt;b&gt;ORCHESTRATOR AGENT&lt;/b&gt;&lt;br&gt;&lt;br&gt;Semantic understanding&lt;br&gt;Routing to collaborators&lt;br&gt;Coordinates workflow" vertex="1">
+          <mxGeometry height="140" width="450" x="500" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="e_chat_orch" edge="1" parent="1" source="chat" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#555555;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;strokeWidth=2;" target="orchestrator" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hr_agent" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#24a148;strokeWidth=3;fontSize=15;fontColor=#111111;align=center;verticalAlign=middle;spacing=8;" value="📋 &lt;b&gt;HR AGENT&lt;/b&gt;&lt;br&gt;&lt;br&gt;Create checklist&lt;br&gt;Schedule exit interview&lt;br&gt;Update status" vertex="1">
+          <mxGeometry height="120" width="250" x="95" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="it_agent" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#0f62fe;strokeWidth=3;fontSize=15;fontColor=#111111;align=center;verticalAlign=middle;spacing=8;" value="🔧 &lt;b&gt;IT AGENT&lt;/b&gt;&lt;br&gt;&lt;br&gt;Revoke access&lt;br&gt;Disable accounts&lt;br&gt;Retrieve equipment" vertex="1">
+          <mxGeometry height="120" width="250" x="605" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_agent" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#e97020;strokeWidth=3;fontSize=15;fontColor=#111111;align=center;verticalAlign=middle;spacing=8;" value="📚 &lt;b&gt;KNOWLEDGE AGENT&lt;/b&gt;&lt;br&gt;&lt;br&gt;Knowledge permissions&lt;br&gt;Reassign documentation&lt;br&gt;Schedule handoff" vertex="1">
+          <mxGeometry height="120" width="260" x="1110" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="e_orch_hr" edge="1" parent="1" source="orchestrator" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#15227d;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;" target="hr_agent" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_orch_it" edge="1" parent="1" source="orchestrator" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#15227d;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;" target="it_agent" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_orch_know" edge="1" parent="1" source="orchestrator" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#15227d;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;" target="knowledge_agent" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="domain_agents" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=12;fontColor=#555555;align=center;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;" value="DOMAIN-SPECIFIC AGENTS" vertex="1">
+          <mxGeometry height="24" width="250" x="600" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="mcp" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#fff8e1;strokeColor=#e97020;strokeWidth=3;fontSize=14;fontColor=#111111;align=center;verticalAlign=middle;spacing=8;dashed=1;dashPattern=8 6;" value="🔒 &lt;b&gt;MCP GATEWAY / ACCESS LAYER&lt;/b&gt;&lt;br&gt;&lt;br&gt;Identity &amp;amp; authentication | Authorization &amp;amp; policy enforcement | Routing &amp;amp; load balancing&lt;br&gt;Audit logging &amp;amp; compliance | API Connect controls | Schema and contract governance" vertex="1">
+          <mxGeometry height="110" width="1295" x="85" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="e_hr_mcp" edge="1" parent="1" source="hr_agent" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#24a148;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;" target="mcp" value="tool call">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_it_mcp" edge="1" parent="1" source="it_agent" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#0f62fe;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;" target="mcp" value="tool call">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_know_mcp" edge="1" parent="1" source="knowledge_agent" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#e97020;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;" target="mcp" value="tool call">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="confluent" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#fff3ec;strokeColor=#e97020;strokeWidth=3;fontSize=15;fontColor=#a34400;align=center;verticalAlign=middle;spacing=8;" value="🟧 &lt;b&gt;CONFLUENT / KAFKA EVENT STREAMING BUS&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Publishes HR events once. Downstream consumers react asynchronously without coupling to the agent workflow.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="1295" x="85" y="715" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mcp_confluent" edge="1" parent="1" source="mcp" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#e97020;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 6;fontColor=#a34400;" target="confluent" value="publishes HR events">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="topic1" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#fff3ec;strokeColor=#e97020;strokeWidth=2;fontSize=12;fontColor=#a34400;align=center;verticalAlign=middle;spacing=8;" value="offboarding-initiated" vertex="1">
+          <mxGeometry height="36" width="170" x="135" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="topic2" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#fff3ec;strokeColor=#e97020;strokeWidth=2;fontSize=12;fontColor=#a34400;align=center;verticalAlign=middle;spacing=8;" value="role-changed" vertex="1">
+          <mxGeometry height="36" width="140" x="325" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="topic3" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#fff3ec;strokeColor=#e97020;strokeWidth=2;fontSize=12;fontColor=#a34400;align=center;verticalAlign=middle;spacing=8;" value="policy-updated" vertex="1">
+          <mxGeometry height="36" width="150" x="485" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="topic4" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#fff3ec;strokeColor=#e97020;strokeWidth=2;fontSize=12;fontColor=#a34400;align=center;verticalAlign=middle;spacing=8;" value="access-revoked" vertex="1">
+          <mxGeometry height="36" width="150" x="655" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="topic5" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#fff3ec;strokeColor=#e97020;strokeWidth=2;fontSize=12;fontColor=#a34400;align=center;verticalAlign=middle;spacing=8;" value="handoff-complete" vertex="1">
+          <mxGeometry height="36" width="160" x="825" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="topic6" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#fff3ec;strokeColor=#e97020;strokeWidth=2;fontSize=12;fontColor=#a34400;align=center;verticalAlign=middle;spacing=8;" value="audit-evidence-ready" vertex="1">
+          <mxGeometry height="36" width="180" x="1005" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="topiclabel" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#e97020;strokeWidth=2;fontSize=12;fontColor=#a34400;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;HR Kafka topics&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;publish once, consume many&lt;/font&gt;" vertex="1">
+          <mxGeometry height="55" width="150" x="1195" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="e_confluent_topic0" edge="1" parent="1" source="confluent" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#e97020;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 6;" target="topic1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_confluent_topic1" edge="1" parent="1" source="confluent" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#e97020;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 6;" target="topic2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_confluent_topic2" edge="1" parent="1" source="confluent" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#e97020;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 6;" target="topic3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_confluent_topic3" edge="1" parent="1" source="confluent" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#e97020;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 6;" target="topic4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_confluent_topic4" edge="1" parent="1" source="confluent" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#e97020;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 6;" target="topic5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_confluent_topic5" edge="1" parent="1" source="confluent" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#e97020;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 6;" target="topic6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="data_foundation" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#e5f1ff;strokeColor=#0f62fe;strokeWidth=4;fontSize=17;fontColor=#0f62fe;align=center;verticalAlign=middle;spacing=8;spacingTop=12;" value="&lt;b&gt;UNIFIED DATA FOUNDATION&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;&lt;i&gt;Open lakehouse architecture&lt;/i&gt;&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:20px;color:#ffffff&quot;&gt;Employee Records | IT Assets | Documents | Events | Analytics | ML Models&lt;/font&gt;" vertex="1">
+          <mxGeometry height="175" width="1295" x="85" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="blue_bar" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#0f62fe;strokeColor=#0f62fe;strokeWidth=2;fontSize=20;fontColor=#ffffff;align=center;verticalAlign=middle;spacing=8;" value="Employee Records | IT Assets | Documents | Events | Analytics | ML Models" vertex="1">
+          <mxGeometry height="70" width="1090" x="180" y="980" as="geometry" />
+        </mxCell>
+        <mxCell id="data_queries" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=12;fontColor=#161616;align=center;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;" value="DATA QUERIES&lt;br&gt;Unified view" vertex="1">
+          <mxGeometry height="44" width="150" x="680" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="e_data_mcp" edge="1" parent="1" source="data_foundation" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#0f62fe;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;startArrow=block;startFill=1;" target="mcp" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_confluent_data" edge="1" parent="1" source="confluent" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#e97020;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 6;" target="data_foundation" value="event payloads">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="workday" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#555555;strokeColor=#555555;strokeWidth=1;fontSize=11;fontColor=#ffffff;align=center;verticalAlign=middle;spacing=8;" value="Workday" vertex="1">
+          <mxGeometry height="34" width="115" x="260" y="1110" as="geometry" />
+        </mxCell>
+        <mxCell id="servicenow" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#24a148;strokeColor=#24a148;strokeWidth=1;fontSize=11;fontColor=#ffffff;align=center;verticalAlign=middle;spacing=8;" value="ServiceNow" vertex="1">
+          <mxGeometry height="34" width="115" x="410" y="1110" as="geometry" />
+        </mxCell>
+        <mxCell id="sharepoint" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#ff832b;strokeColor=#ff832b;strokeWidth=1;fontSize=11;fontColor=#ffffff;align=center;verticalAlign=middle;spacing=8;" value="SharePoint / Box" vertex="1">
+          <mxGeometry height="34" width="130" x="560" y="1110" as="geometry" />
+        </mxCell>
+        <mxCell id="confluent_sys" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#e97020;strokeColor=#e97020;strokeWidth=1;fontSize=11;fontColor=#ffffff;align=center;verticalAlign=middle;spacing=8;" value="Confluent" vertex="1">
+          <mxGeometry height="34" width="115" x="725" y="1110" as="geometry" />
+        </mxCell>
+        <mxCell id="salesforce" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#0f62fe;strokeColor=#0f62fe;strokeWidth=1;fontSize=11;fontColor=#ffffff;align=center;verticalAlign=middle;spacing=8;" value="Salesforce" vertex="1">
+          <mxGeometry height="34" width="115" x="875" y="1110" as="geometry" />
+        </mxCell>
+        <mxCell id="others" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#777777;strokeColor=#777777;strokeWidth=1;fontSize=11;fontColor=#ffffff;align=center;verticalAlign=middle;spacing=8;" value="Other Systems" vertex="1">
+          <mxGeometry height="34" width="125" x="1025" y="1110" as="geometry" />
+        </mxCell>
+        <mxCell id="e_workday_data" edge="1" parent="1" source="workday" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#666666;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 6;strokeWidth=1;" target="blue_bar" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_servicenow_data" edge="1" parent="1" source="servicenow" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#666666;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 6;strokeWidth=1;" target="blue_bar" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sharepoint_data" edge="1" parent="1" source="sharepoint" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#666666;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 6;strokeWidth=1;" target="blue_bar" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_confluent_sys_data" edge="1" parent="1" source="confluent_sys" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#666666;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 6;strokeWidth=1;" target="blue_bar" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_salesforce_data" edge="1" parent="1" source="salesforce" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#666666;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 6;strokeWidth=1;" target="blue_bar" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_others_data" edge="1" parent="1" source="others" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#666666;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 6;strokeWidth=1;" target="blue_bar" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cons_servicenow" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#d9e2f2;strokeWidth=2;fontSize=11;fontColor=#111111;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;ServiceNow&lt;/b&gt;&lt;br&gt;tickets and IT tasks" vertex="1">
+          <mxGeometry height="55" width="130" x="95" y="1085" as="geometry" />
+        </mxCell>
+        <mxCell id="cons_workday" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#d9e2f2;strokeWidth=2;fontSize=11;fontColor=#111111;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Workday&lt;/b&gt;&lt;br&gt;org and payroll updates" vertex="1">
+          <mxGeometry height="55" width="145" x="1225" y="1085" as="geometry" />
+        </mxCell>
+        <mxCell id="cons_notify" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#d9e2f2;strokeWidth=2;fontSize=11;fontColor=#111111;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Notifications&lt;/b&gt;&lt;br&gt;employee / manager alerts" vertex="1">
+          <mxGeometry height="55" width="150" x="95" y="865" as="geometry" />
+        </mxCell>
+        <mxCell id="cons_audit" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#d9e2f2;strokeWidth=2;fontSize=11;fontColor=#111111;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Compliance / Audit&lt;/b&gt;&lt;br&gt;event replay and evidence" vertex="1">
+          <mxGeometry height="55" width="170" x="1205" y="865" as="geometry" />
+        </mxCell>
+        <mxCell id="cons_lake" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#d9e2f2;strokeWidth=2;fontSize=11;fontColor=#111111;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Analytics / Data Lake&lt;/b&gt;&lt;br&gt;HR metrics and trends" vertex="1">
+          <mxGeometry height="55" width="160" x="300" y="865" as="geometry" />
+        </mxCell>
+        <mxCell id="cons_ml" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#d9e2f2;strokeWidth=2;fontSize=11;fontColor=#111111;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;ML Feature Store&lt;/b&gt;&lt;br&gt;workforce patterns" vertex="1">
+          <mxGeometry height="55" width="150" x="1025" y="865" as="geometry" />
+        </mxCell>
+        <mxCell id="e_conf_cons_servicenow" edge="1" parent="1" source="confluent" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#e97020;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 6;strokeWidth=2;fontSize=10;fontColor=#a34400;" target="cons_servicenow" value="async event">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_conf_cons_workday" edge="1" parent="1" source="confluent" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#e97020;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 6;strokeWidth=2;fontSize=10;fontColor=#a34400;" target="cons_workday" value="async event">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_conf_cons_notify" edge="1" parent="1" source="confluent" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#e97020;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 6;strokeWidth=2;fontSize=10;fontColor=#a34400;" target="cons_notify" value="async event">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_conf_cons_audit" edge="1" parent="1" source="confluent" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#e97020;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 6;strokeWidth=2;fontSize=10;fontColor=#a34400;" target="cons_audit" value="async event">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_conf_cons_lake" edge="1" parent="1" source="confluent" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#e97020;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 6;strokeWidth=2;fontSize=10;fontColor=#a34400;" target="cons_lake" value="async event">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_conf_cons_ml" edge="1" parent="1" source="confluent" style="endArrow=block;html=1;rounded=0;strokeWidth=3;strokeColor=#e97020;fontSize=13;fontStyle=1;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 6;strokeWidth=2;fontSize=10;fontColor=#a34400;" target="cons_ml" value="async event">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="capability" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#fff3ec;strokeColor=#e97020;strokeWidth=2;fontSize=13;fontColor=#a34400;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Key Confluent capabilities&lt;/b&gt;&lt;br&gt;Event replay | fan-out to many consumers | decoupled processing | buffering and ordering | Schema Registry for contract governance" vertex="1">
+          <mxGeometry height="45" width="790" x="360" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="ai_ready" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#dbeafe;strokeColor=#bfdbfe;strokeWidth=2;fontSize=13;fontColor=#1a3d6d;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;AI-ready data layer&lt;/b&gt;: watsonx.data and IBM Knowledge Catalog can underpin agent context, MCP tools, and governed event payloads" vertex="1">
+          <mxGeometry height="38" width="790" x="330" y="865" as="geometry" />
+        </mxCell>
+        <mxCell id="note_agents" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#f7f8fa;strokeColor=#7c5cd8;strokeWidth=2;fontSize=12;fontColor=#3d1a8a;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Agents think&lt;/b&gt;&lt;br&gt;Orchestrator routes work to HR, IT and knowledge agents." vertex="1">
+          <mxGeometry height="55" width="390" x="95" y="1160" as="geometry" />
+        </mxCell>
+        <mxCell id="note_mcp" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#f7f8fa;strokeColor=#0f62fe;strokeWidth=2;fontSize=12;fontColor=#1a3d6d;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;MCP/API access layer governs&lt;/b&gt;&lt;br&gt;Identity, authorization, policies, audit logs and controlled tool calls." vertex="1">
+          <mxGeometry height="55" width="410" x="530" y="1160" as="geometry" />
+        </mxCell>
+        <mxCell id="note_confluent" parent="1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;fillColor=#fff3ec;strokeColor=#e97020;strokeWidth=2;fontSize=12;fontColor=#a34400;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Confluent moves events&lt;/b&gt;&lt;br&gt;Downstream HR, audit, analytics and AI systems react without coupling." vertex="1">
+          <mxGeometry height="55" width="390" x="985" y="1160" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

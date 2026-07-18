@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>HR Multi-Agent Termination Demo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,"Segoe UI",sans-serif;background:#0f1117;color:#e8eaf6;min-height:100vh;}
+.header{background:#1a1d27;border-bottom:1px solid #2e3350;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;}
+.htitle{font-size:14px;font-weight:700;}
+.hsub{font-size:11px;color:#7b82a8;margin-top:2px;}
+.spill{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;background:#1e2640;border:1px solid #2e3350;color:#7b82a8;}
+.spill.run{background:#1a2e1a;border-color:#4ade80;color:#4ade80;}
+.spill.done{background:#1a2630;border-color:#6c8eff;color:#6c8eff;}
+.layout{display:grid;grid-template-columns:1fr 320px;height:calc(100vh - 53px);}
+.main{overflow-y:auto;padding:18px 20px;}
+.side{border-left:1px solid #2e3350;background:#1a1d27;overflow-y:auto;display:flex;flex-direction:column;}
+
+.tcard{background:#1a1d27;border:1px solid #2e3350;border-radius:8px;padding:16px;margin-bottom:16px;}
+.tcard h3{font-size:11px;font-weight:600;color:#7b82a8;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;}
+.emprow{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#6c8eff,#c084fc);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;}
+.ename{font-size:15px;font-weight:700;}
+.emeta{font-size:11px;color:#7b82a8;margin-top:2px;}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px;}
+.f{background:#22263a;border:1px solid #2e3350;border-radius:5px;padding:7px 9px;}
+.fl{font-size:10px;color:#7b82a8;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px;}
+.fv{font-size:12px;font-weight:600;}
+.fv.r{color:#f87171;}.fv.y{color:#fbbf24;}.fv.g{color:#4ade80;}
+.btn{width:100%;padding:11px;border-radius:7px;border:none;font-size:13px;font-weight:700;cursor:pointer;background:#6c8eff;color:#fff;}
+.btn:disabled{opacity:.4;cursor:not-allowed;}
+.btn2{width:100%;padding:9px;border-radius:7px;background:transparent;color:#7b82a8;border:1px solid #2e3350;font-size:12px;font-weight:600;cursor:pointer;margin-top:6px;display:none;}
+
+.orch{background:#22263a;border:1px solid #c084fc;border-radius:8px;padding:14px 16px;margin-bottom:14px;opacity:.35;transition:opacity .5s;}
+.orch.on{opacity:1;}
+.oh{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.otitle{font-size:13px;font-weight:700;color:#c084fc;}
+.obadge{font-size:10px;padding:2px 7px;border-radius:10px;background:rgba(192,132,252,.15);color:#c084fc;font-weight:600;}
+.olog{font-size:11px;color:#7b82a8;line-height:1.7;min-height:18px;}
+.olog .ll{margin-bottom:1px;}
+.olog .ts{color:#6c8eff;font-family:monospace;margin-right:5px;}
+
+.pbar-wrap{margin-bottom:14px;}
+.pbar-label{display:flex;justify-content:space-between;font-size:11px;color:#7b82a8;margin-bottom:5px;}
+.pbar{height:3px;background:#22263a;border-radius:2px;overflow:hidden;}
+.pfill{height:100%;width:0%;background:#6c8eff;border-radius:2px;transition:width .6s ease;}
+
+.sec-title{font-size:11px;font-weight:600;color:#7b82a8;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;}
+.agrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;}
+.ag{background:#1a1d27;border:1px solid #2e3350;border-radius:7px;padding:10px;opacity:.3;transition:all .5s;}
+.ag.on{opacity:1;}
+.ag.ok{opacity:1;border-color:#4ade80 !important;}
+.aghd{display:flex;align-items:center;gap:6px;margin-bottom:6px;}
+.agdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.agname{font-size:11px;font-weight:700;}
+.agsys{font-size:10px;color:#7b82a8;margin-bottom:6px;}
+.agsteps{list-style:none;}
+.agsteps li{font-size:10px;color:#7b82a8;padding:2px 0;display:flex;align-items:flex-start;gap:4px;line-height:1.4;}
+.sd{width:5px;height:5px;border-radius:50%;background:#2e3350;flex-shrink:0;margin-top:3px;transition:background .3s;}
+.sd.r{background:#fbbf24;}.sd.d{background:#4ade80;}
+.st{transition:color .3s;}.st.r{color:#fbbf24;}.st.d{color:#e8eaf6;}
+.agst{margin-top:7px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#7b82a8;}
+.agst.r{color:#fbbf24;}.agst.d{color:#4ade80;}
+
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px;}
+.sc{background:#1a1d27;border:1px solid #2e3350;border-radius:7px;padding:9px 10px;opacity:.25;transition:all .5s;}
+.sc.on{opacity:1;}
+.sname{font-size:11px;font-weight:700;margin-bottom:4px;}
+.sresp{font-size:10px;color:#7b82a8;line-height:1.5;min-height:24px;white-space:pre-line;}
+.sresp.on{color:#4ade80;}
+
+.audit-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.acnt{font-size:11px;color:#6c8eff;font-weight:600;}
+.alog{background:#1a1d27;border:1px solid #2e3350;border-radius:7px;padding:10px;font-family:monospace;font-size:10px;max-height:160px;overflow-y:auto;line-height:1.7;}
+.ae{display:flex;gap:6px;flex-wrap:wrap;}
+.ats{color:#6c8eff;white-space:nowrap;}
+.aag{font-weight:700;}
+.aac{color:#7b82a8;}
+.ars{font-weight:600;}
+
+.sumcard{background:#22263a;border:1px solid #4ade80;border-radius:8px;padding:14px;margin-top:14px;display:none;}
+.sumtitle{font-size:13px;font-weight:700;color:#4ade80;margin-bottom:10px;}
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.sumstat{background:#1a1d27;border:1px solid #2e3350;border-radius:5px;padding:9px;}
+.sumnum{font-size:20px;font-weight:800;color:#4ade80;}
+.sumlbl{font-size:10px;color:#7b82a8;margin-top:2px;}
+
+.stabs{display:flex;border-bottom:1px solid #2e3350;flex-shrink:0;}
+.stab{flex:1;padding:10px;font-size:11px;font-weight:600;text-align:center;cursor:pointer;color:#7b82a8;border-bottom:2px solid transparent;transition:all .2s;}
+.stab.on{color:#6c8eff;border-bottom-color:#6c8eff;}
+.scont{flex:1;overflow-y:auto;padding:14px;}
+.ns{margin-bottom:16px;}
+.nstep{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6c8eff;margin-bottom:4px;}
+.nsay{background:#22263a;border-left:2px solid #6c8eff;padding:7px 9px;border-radius:0 4px 4px 0;font-size:11px;font-style:italic;color:#e8eaf6;line-height:1.6;margin-bottom:5px;}
+.nbullets{padding-left:13px;margin-bottom:5px;}
+.nbullets li{font-size:11px;color:#7b82a8;margin-bottom:2px;line-height:1.5;}
+.ncall{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.25);border-radius:4px;padding:6px 9px;font-size:10px;color:#fbbf24;line-height:1.5;}
+.ndiv{border:none;border-top:1px solid #2e3350;margin:12px 0;}
+.spin{display:inline-block;width:9px;height:9px;border:2px solid rgba(251,191,36,.3);border-top-color:#fbbf24;border-radius:50%;animation:sp .7s linear infinite;vertical-align:middle;margin-right:4px;}
+@keyframes sp{to{transform:rotate(360deg);}}
+footer{text-align:center;font-size:11px;color:#7b82a8;padding:12px;border-top:1px solid #2e3350;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div><div class="htitle">HR Multi-Agent Termination System</div><div class="hsub">IBM watsonx · MCP Governance Layer · THINK 2026 Demo</div></div>
+  <div class="spill" id="spill">● Awaiting Trigger</div>
+</div>
+
+<div class="layout">
+<div class="main">
+
+  <div class="tcard">
+    <h3>Termination Event — Workday System of Record</h3>
+    <div class="emprow">
+      <div class="av">AC</div>
+      <div><div class="ename">Alex Chen</div><div class="emeta">EMP-004821 · Senior Account Executive · Americas Sales</div></div>
+    </div>
+    <div class="fields">
+      <div class="f"><div class="fl">Type</div><div class="fv r">Involuntary</div></div>
+      <div class="f"><div class="fl">Effective</div><div class="fv">Immediate</div></div>
+      <div class="f"><div class="fl">Risk Level</div><div class="fv r">HIGH — Data Sensitive</div></div>
+      <div class="f"><div class="fl">Manager</div><div class="fv">Sarah Park</div></div>
+      <div class="f"><div class="fl">Location</div><div class="fv">Chicago, IL</div></div>
+      <div class="f"><div class="fl">Primary HRIS</div><div class="fv y">Workday</div></div>
+    </div>
+    <button class="btn" id="btnGo">&#9654; Trigger Termination Workflow</button>
+    <button class="btn2" id="btnRst">&#8635; Reset Demo</button>
+  </div>
+
+  <div class="orch" id="orch">
+    <div class="oh"><span style="font-size:18px;">&#129302;</span><span class="otitle">HR Termination Coordinator Agent</span><span class="obadge">ORCHESTRATOR</span></div>
+    <div class="olog" id="olog"></div>
+  </div>
+
+  <div class="pbar-wrap">
+    <div class="pbar-label"><span>Workflow Progress</span><span id="ppct">0%</span></div>
+    <div class="pbar"><div class="pfill" id="pfill"></div></div>
+  </div>
+
+  <div class="sec-title">Domain Agents</div>
+  <div class="agrid">
+    <div class="ag" id="a-hris" style="border-color:#6c8eff;">
+      <div class="aghd"><div class="agdot" style="background:#6c8eff;"></div><div class="agname">HRIS Agent</div></div>
+      <div class="agsys">Workday · SAP SF</div>
+      <ul class="agsteps">
+        <li><div class="sd" id="h0"></div><span class="st" id="ht0">Record termination</span></li>
+        <li><div class="sd" id="h1"></div><span class="st" id="ht1">Update org chart</span></li>
+        <li><div class="sd" id="h2"></div><span class="st" id="ht2">Publish event bus</span></li>
+      </ul>
+      <div class="agst" id="hst">Standby</div>
+    </div>
+    <div class="ag" id="a-iam" style="border-color:#f87171;">
+      <div class="aghd"><div class="agdot" style="background:#f87171;"></div><div class="agname">IAM Agent</div></div>
+      <div class="agsys">Okta · Azure AD · VPN</div>
+      <ul class="agsteps">
+        <li><div class="sd" id="i0"></div><span class="st" id="it0">Disable account</span></li>
+        <li><div class="sd" id="i1"></div><span class="st" id="it1">Revoke sessions</span></li>
+        <li><div class="sd" id="i2"></div><span class="st" id="it2">Remove groups/MFA</span></li>
+      </ul>
+      <div class="agst" id="ist">Standby</div>
+    </div>
+    <div class="ag" id="a-crm" style="border-color:#22d3ee;">
+      <div class="aghd"><div class="agdot" style="background:#22d3ee;"></div><div class="agname">CRM Agent</div></div>
+      <div class="agsys">Salesforce</div>
+      <ul class="agsteps">
+        <li><div class="sd" id="c0"></div><span class="st" id="ct0">Deactivate user</span></li>
+        <li><div class="sd" id="c1"></div><span class="st" id="ct1">Reassign 14 opps</span></li>
+        <li><div class="sd" id="c2"></div><span class="st" id="ct2">Remove from queues</span></li>
+      </ul>
+      <div class="agst" id="cst">Standby</div>
+    </div>
+    <div class="ag" id="a-doc" style="border-color:#fb923c;">
+      <div class="aghd"><div class="agdot" style="background:#fb923c;"></div><div class="agname">Document Agent</div></div>
+      <div class="agsys">Box · SharePoint</div>
+      <ul class="agsteps">
+        <li><div class="sd" id="d0"></div><span class="st" id="dt0">Lock folders</span></li>
+        <li><div class="sd" id="d1"></div><span class="st" id="dt1">Transfer ownership</span></li>
+        <li><div class="sd" id="d2"></div><span class="st" id="dt2">Apply legal hold</span></li>
+      </ul>
+      <div class="agst" id="dst">Standby</div>
+    </div>
+    <div class="ag" id="a-asset" style="border-color:#4ade80;">
+      <div class="aghd"><div class="agdot" style="background:#4ade80;"></div><div class="agname">Asset Agent</div></div>
+      <div class="agsys">ServiceNow · Badge</div>
+      <ul class="agsteps">
+        <li><div class="sd" id="as0"></div><span class="st" id="ast0">Create tickets</span></li>
+        <li><div class="sd" id="as1"></div><span class="st" id="ast1">Deactivate badge</span></li>
+        <li><div class="sd" id="as2"></div><span class="st" id="ast2">Schedule wipe</span></li>
+      </ul>
+      <div class="agst" id="asst">Standby</div>
+    </div>
+    <div class="ag" id="a-pay" style="border-color:#fbbf24;">
+      <div class="aghd"><div class="agdot" style="background:#fbbf24;"></div><div class="agname">Payroll Agent</div></div>
+      <div class="agsys">ADP · Benefits Admin</div>
+      <ul class="agsteps">
+        <li><div class="sd" id="p0"></div><span class="st" id="pt0">Calc final pay</span></li>
+        <li><div class="sd" id="p1"></div><span class="st" id="pt1">Terminate benefits</span></li>
+        <li><div class="sd" id="p2"></div><span class="st" id="pt2">Send COBRA notice</span></li>
+      </ul>
+      <div class="agst" id="pst">Standby</div>
+    </div>
+    <div class="ag" id="a-com" style="border-color:#f472b6;">
+      <div class="aghd"><div class="agdot" style="background:#f472b6;"></div><div class="agname">Comms Agent</div></div>
+      <div class="agsys">Email · Teams · Slack</div>
+      <ul class="agsteps">
+        <li><div class="sd" id="m0"></div><span class="st" id="mt0">Notify manager/IT</span></li>
+        <li><div class="sd" id="m1"></div><span class="st" id="mt1">Create KT tasks</span></li>
+        <li><div class="sd" id="m2"></div><span class="st" id="mt2">Update aliases</span></li>
+      </ul>
+      <div class="agst" id="mst">Standby</div>
+    </div>
+    <div class="ag" id="a-aud" style="border-color:#c084fc;">
+      <div class="aghd"><div class="agdot" style="background:#c084fc;"></div><div class="agname">Compliance Agent</div></div>
+      <div class="agsys">GRC · SIEM · Audit Log</div>
+      <ul class="agsteps">
+        <li><div class="sd" id="au0"></div><span class="st" id="aut0">Collect all logs</span></li>
+        <li><div class="sd" id="au1"></div><span class="st" id="aut1">Verify SLA</span></li>
+        <li><div class="sd" id="au2"></div><span class="st" id="aut2">Generate packet</span></li>
+      </ul>
+      <div class="agst" id="aust">Standby</div>
+    </div>
+  </div>
+
+  <div class="sec-title">Backend Systems — Pseudo Responses</div>
+  <div class="sgrid">
+    <div class="sc" id="s-wd"><div class="sname" style="color:#6c8eff;">Workday</div><div class="sresp" id="sr-wd">Awaiting...</div></div>
+    <div class="sc" id="s-ok"><div class="sname" style="color:#f87171;">Okta / Azure AD</div><div class="sresp" id="sr-ok">Awaiting...</div></div>
+    <div class="sc" id="s-sf"><div class="sname" style="color:#22d3ee;">Salesforce</div><div class="sresp" id="sr-sf">Awaiting...</div></div>
+    <div class="sc" id="s-bx"><div class="sname" style="color:#fb923c;">Box / SharePoint</div><div class="sresp" id="sr-bx">Awaiting...</div></div>
+    <div class="sc" id="s-sn"><div class="sname" style="color:#4ade80;">ServiceNow</div><div class="sresp" id="sr-sn">Awaiting...</div></div>
+    <div class="sc" id="s-ad"><div class="sname" style="color:#fbbf24;">ADP Payroll</div><div class="sresp" id="sr-ad">Awaiting...</div></div>
+    <div class="sc" id="s-tm"><div class="sname" style="color:#f472b6;">MS Teams</div><div class="sresp" id="sr-tm">Awaiting...</div></div>
+    <div class="sc" id="s-gr"><div class="sname" style="color:#c084fc;">GRC / Audit Log</div><div class="sresp" id="sr-gr">Awaiting...</div></div>
+  </div>
+
+  <div class="audit-hd">
+    <div class="sec-title" style="margin-bottom:0;">MCP Governance Audit Trail</div>
+    <span class="acnt" id="acnt">0 events</span>
+  </div>
+  <div class="alog" id="alog"></div>
+
+  <div class="sumcard" id="sum">
+    <div class="sumtitle">&#10003; Termination Workflow Complete</div>
+    <div class="sumgrid">
+      <div class="sumstat"><div class="sumnum">8</div><div class="sumlbl">Agents activated</div></div>
+      <div class="sumstat"><div class="sumnum">8</div><div class="sumlbl">Systems updated</div></div>
+      <div class="sumstat"><div class="sumnum" id="st">0s</div><div class="sumlbl">Total elapsed</div></div>
+      <div class="sumstat"><div class="sumnum" id="se">0</div><div class="sumlbl">Audit events</div></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="side">
+  <div class="stabs">
+    <div class="stab on" id="tb-n">Speaker Notes</div>
+    <div class="stab" id="tb-q">Q&amp;A</div>
+    <div class="stab" id="tb-t">Tips</div>
+  </div>
+  <div class="scont" id="pn-n">
+    <div class="ns"><div class="nstep">Opening (30 sec)</div><div class="nsay">"Think about the last time someone was offboarded. How many emails? How many systems touched manually? What if an AI team handled all of it in minutes?"</div><div class="ncall">Name the employee — "Let's call him Alex Chen" — makes it concrete.</div></div>
+    <hr class="ndiv"/>
+    <div class="ns"><div class="nstep">Trigger</div><div class="nsay">"One click in Workday. That single event is the starting gun for every system in this enterprise."</div><ul class="nbullets"><li>Involuntary + high sensitivity = immediate lockdown</li><li>No email, no phone call needed</li></ul></div>
+    <hr class="ndiv"/>
+    <div class="ns"><div class="nstep">Orchestrator</div><div class="nsay">"This is the brain. It reads the record, applies your policy, then dispatches 8 specialized agents simultaneously."</div><div class="ncall">&#11088; "Not one massive agent — a conductor and specialist musicians."</div></div>
+    <hr class="ndiv"/>
+    <div class="ns"><div class="nstep">IAM Agent — Runs First</div><div class="nsay">"Involuntary = this fires immediately. Okta deactivated. Sessions revoked. VPN killed. Within minutes."</div><ul class="nbullets"><li>No waiting for IT to get an email</li><li>Every action timestamped for audit</li></ul></div>
+    <hr class="ndiv"/>
+    <div class="ns"><div class="nstep">CRM Agent</div><div class="nsay">"14 open Salesforce opportunities reassigned automatically. Alex's customers never feel a gap in coverage."</div></div>
+    <hr class="ndiv"/>
+    <div class="ns"><div class="nstep">Governance Layer &#11088;</div><div class="nsay">"Every agent call is authenticated, authorized, and logged. The HR agent cannot touch Okta. Governance by design."</div><div class="ncall">Spend 45-60 sec here. Address 'what if it goes rogue?' before it's asked.</div></div>
+    <hr class="ndiv"/>
+    <div class="ns"><div class="nstep">Closing</div><div class="nsay">"3 to 5 days of manual coordination — reduced to minutes. Full audit trail. Zero forgotten steps. That's agentic AI at enterprise scale."</div></div>
+  </div>
+  <div class="scont" id="pn-q" style="display:none">
+    <div class="ns"><div class="nstep">Q: "What if an agent makes a mistake?"</div><div class="nsay">"Governance layer requires human approval for high-risk actions. Everything audited, reversible actions can be rolled back."</div></div>
+    <hr class="ndiv"/>
+    <div class="ns"><div class="nstep">Q: "What if a system goes down?"</div><div class="nsay">"Exponential backoff, then orchestrator escalation. Failures handled systematically — never silently ignored."</div></div>
+    <hr class="ndiv"/>
+    <div class="ns"><div class="nstep">Q: "How is this different from RPA?"</div><div class="nsay">"RPA mimics clicks — brittle. This uses APIs, reasons, adapts, and handles exceptions. Plus built-in governance RPA doesn't have."</div></div>
+    <hr class="ndiv"/>
+    <div class="ns"><div class="nstep">Q: "GDPR / data privacy?"</div><div class="nsay">"Data minimization at protocol level. Agents see only the fields they need. All access logged. Compliance built in."</div></div>
+    <hr class="ndiv"/>
+    <div class="ns"><div class="nstep">Q: "How long to implement?"</div><div class="nsay">"4-8 weeks to production. Infrastructure reused for every subsequent use case — each one faster to deploy."</div></div>
+  </div>
+  <div class="scont" id="pn-t" style="display:none">
+    <div class="ns"><div class="nstep">Pacing Guide</div><ul class="nbullets"><li>Opening: 30 sec</li><li>Trigger + Orchestrator: 45 sec</li><li>Agents walkthrough: 60-90 sec</li><li>Governance layer: 60 sec &#11088;</li><li>Key messages: 45 sec</li><li style="color:#4ade80;font-weight:700;">Total: ~4-5 min</li></ul></div>
+    <hr class="ndiv"/>
+    <div class="ns"><div class="nstep">Body Language</div><ul class="nbullets"><li>Point to each agent as it activates</li><li>Both hands moving = parallel execution</li><li>Step toward screen for governance section</li></ul></div>
+    <hr class="ndiv"/>
+    <div class="ns"><div class="nstep">Vocal Emphasis</div><ul class="nbullets"><li>Slow down on "authenticated, authorized, audited"</li><li>Raise energy on "15 minutes — not 5 days"</li><li>Contrast: "not just automation — orchestration"</li></ul></div>
+    <hr class="ndiv"/>
+    <div class="ns"><div class="nstep">Transitions</div><div class="nsay">&#8594; watsonx: "The data layer every agent depends on — let me show you how watsonx.data fits in..."</div><div class="nsay" style="margin-top:5px;">&#8594; ROI: "Let me show you what this means in dollars and headcount..."</div></div>
+  </div>
+</div>
+</div>
+
+<footer>Made with IBM Bob &mdash; THINK 2026</footer>
+
+<script>
+(function() {
+  var n = 0, running = false, t0;
+
+  function g(id) { return document.getElementById(id); }
+
+  // Tabs
+  g('tb-n').addEventListener('click', function() { tab('n'); });
+  g('tb-q').addEventListener('click', function() { tab('q'); });
+  g('tb-t').addEventListener('click', function() { tab('t'); });
+  function tab(name) {
+    ['n','q','t'].forEach(function(x) {
+      g('tb-'+x).className = 'stab' + (x === name ? ' on' : '');
+      g('pn-'+x).style.display = x === name ? 'block' : 'none';
+    });
+  }
+
+  function pct(v) { g('pfill').style.width = v + '%'; g('ppct').textContent = v + '%'; }
+
+  function olog(msg) {
+    var now = new Date();
+    var ts = pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+    var d = document.createElement('div');
+    d.className = 'll';
+    d.innerHTML = '<span class="ts">' + ts + '</span>' + msg;
+    g('olog').appendChild(d);
+  }
+  function pad(v) { return v < 10 ? '0' + v : String(v); }
+
+  function audit(ag, ac, rs, col) {
+    n++;
+    g('acnt').textContent = n + ' events';
+    g('se').textContent = n;
+    var now = new Date();
+    var ts = pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds()) + '.' + String(now.getMilliseconds()).padStart(3,'0');
+    var d = document.createElement('div');
+    d.className = 'ae';
+    d.innerHTML = '<span class="ats">' + ts + '</span><span class="aag" style="color:' + col + '">[' + ag + ']</span> <span class="aac">' + ac + '</span> <span class="ars" style="color:#4ade80;">' + rs + '</span>';
+    var log = g('alog');
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function agOn(id, col) { var el = g('a-'+id); el.classList.remove('ok'); el.classList.add('on'); el.style.borderColor = col; }
+  function agOk(id) { var el = g('a-'+id); el.classList.remove('on'); el.classList.add('ok'); }
+  function agSt(sfx, cls, html) { var el = g(sfx+'st'); el.className = 'agst ' + cls; el.innerHTML = html; }
+  function step(pfx, idx, state) {
+    var d = g(pfx + idx); var t = g(pfx + 't' + idx);
+    if (d) d.className = 'sd ' + (state === 'd' ? 'd' : 'r');
+    if (t) t.className = 'st ' + (state === 'd' ? 'd' : 'r');
+  }
+  function allDone(id, pfx) { for (var i = 0; i < 3; i++) { step(pfx, i, 'd'); } agOk(id); }
+  function sysOn(id, txt) {
+    var c = g('s-'+id); var r = g('sr-'+id);
+    if (c) c.classList.add('on');
+    if (r) { r.className = 'sresp on'; r.textContent = txt; }
+  }
+
+  function wait(ms) { return new Promise(function(res) { setTimeout(res, ms); }); }
+
+  async function run() {
+    if (running) return;
+    running = true; t0 = Date.now();
+    g('btnGo').disabled = true;
+    g('spill').className = 'spill run'; g('spill').textContent = '● Running';
+
+    await wait(300);
+    g('orch').classList.add('on');
+    olog('Received termination event from Workday API for EMP-004821');
+    await wait(700);
+    olog('Validating: Alex Chen, Involuntary, HIGH risk, Chicago IL');
+    await wait(600);
+    olog('Policy: IMMEDIATE lockdown (involuntary + high sensitivity)');
+    await wait(700);
+    olog('Dispatching 8 domain agents via MCP governance layer...');
+    pct(10);
+    await wait(400);
+
+    // PHASE 1 — HRIS + IAM
+    olog('Phase 1: HRIS Agent + IAM Agent → PRIORITY PARALLEL');
+    agOn('hris','#6c8eff'); agSt('h','r','<span class="spin"></span>Running');
+    agOn('iam','#f87171');  agSt('i','r','<span class="spin"></span>Running');
+    audit('COORD','→ HRIS Agent: record_termination(EMP-004821)','DISPATCHED','#c084fc');
+    audit('COORD','→ IAM Agent: immediate_lockdown(EMP-004821)','DISPATCHED','#c084fc');
+    pct(20);
+    await wait(400);
+
+    step('h',0,'r');
+    audit('HRIS','Workday API: PUT /workers/EMP-004821/status','200 OK','#6c8eff');
+    sysOn('wd','EMP-004821 → TERMINATED\nOrg chart updated\nEvent published to bus');
+    step('i',0,'r');
+    audit('IAM','Okta: POST /users/alex.chen/lifecycle/deactivate','200 OK','#f87171');
+    sysOn('ok','User deactivated in Okta\n3 sessions revoked\nAD account disabled');
+    await wait(600);
+
+    step('h',0,'d'); step('h',1,'r');
+    audit('HRIS','Workday: update_org_chart, remove_headcount','200 OK','#6c8eff');
+    step('i',0,'d'); step('i',1,'r');
+    audit('IAM','AzureAD: revoke_all_tokens(alex.chen@company.com)','200 OK','#f87171');
+    await wait(500);
+
+    step('h',1,'d'); step('h',2,'r');
+    audit('HRIS','EventBus: publish(EmployeeTerminated, EMP-004821)','PUBLISHED','#6c8eff');
+    step('i',1,'d'); step('i',2,'r');
+    audit('IAM','AD: remove_groups(47), disable_MFA_device','200 OK','#f87171');
+    await wait(400);
+
+    allDone('hris','h'); agSt('h','d','✓ Complete');
+    allDone('iam','i');  agSt('i','d','✓ Complete');
+    pct(40);
+
+    // PHASE 2 — CRM + DOC + ASSET
+    await wait(300);
+    olog('Phase 2: CRM + Document + Asset Agents → PARALLEL');
+    agOn('crm','#22d3ee');   agSt('c','r','<span class="spin"></span>Running');
+    agOn('doc','#fb923c');   agSt('d','r','<span class="spin"></span>Running');
+    agOn('asset','#4ade80'); agSt('as','r','<span class="spin"></span>Running');
+    audit('COORD','→ CRM + Document + Asset Agents','DISPATCHED','#c084fc');
+    await wait(400);
+
+    step('c',0,'r');
+    audit('CRM','Salesforce: PATCH /users/alex.chen → inactive','200 OK','#22d3ee');
+    sysOn('sf','User → INACTIVE\n14 opps → Sarah Park\n8 cases → queue');
+    step('d',0,'r');
+    audit('DOC','Box API: lock_folder(/users/alex.chen/personal)','200 OK','#fb923c');
+    sysOn('bx','Folders locked\nProject → Sarah Park\nLegal hold applied');
+    step('as',0,'r');
+    audit('ASSET','ServiceNow: create_ticket(equipment_return)','INC-998234','#4ade80');
+    sysOn('sn','Ticket INC-998234 created\nLaptop+badge+phone\nFacilities notified');
+    await wait(500);
+
+    step('c',0,'d'); step('c',1,'r');
+    audit('CRM','SF: bulk_reassign(opps=14,leads=6,cases=8) → S.Park','200 OK','#22d3ee');
+    step('d',0,'d'); step('d',1,'r');
+    audit('DOC','SharePoint: transfer_sites(3), remove_members(12)','200 OK','#fb923c');
+    step('as',0,'d'); step('as',1,'r');
+    audit('ASSET','BadgeSystem: deactivate(BADGE-4821)','200 OK','#4ade80');
+    await wait(500);
+
+    step('c',1,'d'); step('c',2,'r');
+    audit('CRM','SF: remove_sharing_rules, queues, groups','200 OK','#22d3ee');
+    step('d',1,'d'); step('d',2,'r');
+    audit('DOC','Box/SP: apply_legal_hold(custodian=S.Park)','200 OK','#fb923c');
+    step('as',1,'d'); step('as',2,'r');
+    audit('ASSET','ServiceNow: schedule_wipe(MBP-4821, IP-4821)','SCHEDULED','#4ade80');
+    await wait(400);
+
+    allDone('crm','c');   agSt('c','d','✓ Complete');
+    allDone('doc','d');   agSt('d','d','✓ Complete');
+    allDone('asset','as'); agSt('as','d','✓ Complete');
+    pct(65);
+
+    // PHASE 3 — PAYROLL + COMMS
+    await wait(300);
+    olog('Phase 3: Payroll + Communications Agents → PARALLEL');
+    agOn('pay','#fbbf24'); agSt('p','r','<span class="spin"></span>Running');
+    agOn('com','#f472b6'); agSt('m','r','<span class="spin"></span>Running');
+    audit('COORD','→ Payroll Agent + Comms Agent','DISPATCHED','#c084fc');
+    await wait(400);
+
+    step('p',0,'r');
+    audit('PAYROLL','ADP: calc_final_pay(PTO=12d, severance=0)','$18,240.00','#fbbf24');
+    sysOn('ad','Final pay: $18,240\nPTO: 12 days\nBenefits termination queued');
+    step('m',0,'r');
+    audit('COMMS','Teams: notify(S.Park, IT-Sec, HR-Ops) HIGH','DELIVERED','#f472b6');
+    sysOn('tm','S.Park + IT-Sec notified\nKT tasks created\nAlias updated');
+    await wait(500);
+
+    step('p',0,'d'); step('p',1,'r');
+    audit('PAYROLL','Benefits: terminate(health,dental,vision,401k)','200 OK','#fbbf24');
+    step('m',0,'d'); step('m',1,'r');
+    audit('COMMS','HR Portal: create_KT_tasks(3), schedule_handover','CREATED','#f472b6');
+    await wait(500);
+
+    step('p',1,'d'); step('p',2,'r');
+    audit('PAYROLL','ADP: send_COBRA_notice, final_pay_timing to employee','SENT','#fbbf24');
+    step('m',1,'d'); step('m',2,'r');
+    audit('COMMS','Email: update_alias(sales-support → S.Park)','200 OK','#f472b6');
+    await wait(400);
+
+    allDone('pay','p'); agSt('p','d','✓ Complete');
+    allDone('com','m'); agSt('m','d','✓ Complete');
+    pct(85);
+
+    // PHASE 4 — COMPLIANCE
+    await wait(400);
+    olog('Phase 4: Compliance Agent → FINAL VERIFICATION');
+    agOn('aud','#c084fc'); agSt('au','r','<span class="spin"></span>Running');
+    audit('COORD','→ Compliance Agent: aggregate + verify all logs','DISPATCHED','#c084fc');
+    await wait(500);
+
+    step('au',0,'r');
+    audit('COMPLIANCE','GRC: aggregate_logs(agents=8, events=' + n + ')','COLLECTED','#c084fc');
+    sysOn('gr', n + ' events collected\nSLA verified: all within 14min\nAudit packet generated');
+    await wait(600);
+
+    step('au',0,'d'); step('au',1,'r');
+    audit('COMPLIANCE','SLA: access=2m14s ✓  CRM=4m01s ✓  assets=3m47s ✓','PASS','#c084fc');
+    await wait(600);
+
+    step('au',1,'d'); step('au',2,'r');
+    audit('COMPLIANCE','GRC: generate_audit_packet(EMP-004821, INVOLUNTARY)','PKT-20260512','#c084fc');
+    await wait(500);
+
+    allDone('aud','au'); agSt('au','d','✓ Complete');
+    pct(100);
+
+    var elapsed = Math.round((Date.now() - t0) / 1000);
+    olog('All 8 agents complete in ' + elapsed + 's. Audit packet: PKT-20260512');
+    g('spill').className = 'spill done'; g('spill').textContent = '✓ Complete';
+    g('st').textContent = elapsed + 's';
+    g('se').textContent = n;
+    g('sum').style.display = 'block';
+    g('btnRst').style.display = 'block';
+    running = false;
+  }
+
+  function reset() {
+    ['hris','iam','crm','doc','asset','pay','com','aud'].forEach(function(id) {
+      var el = g('a-'+id); el.classList.remove('on','ok');
+    });
+    [['h','h'],['i','i'],['c','c'],['d','d'],['as','as'],['p','p'],['m','m'],['au','au']].forEach(function(pair) {
+      for (var i = 0; i < 3; i++) {
+        var d = g(pair[0]+i); var t = g(pair[1]+'t'+i);
+        if (d) d.className = 'sd';
+        if (t) t.className = 'st';
+      }
+      var st = g(pair[0]+'st'); if (st) { st.className='agst'; st.textContent='Standby'; }
+    });
+    ['wd','ok','sf','bx','sn','ad','tm','gr'].forEach(function(id) {
+      var c = g('s-'+id); var r = g('sr-'+id);
+      if (c) c.classList.remove('on');
+      if (r) { r.className = 'sresp'; r.textContent = 'Awaiting...'; }
+    });
+    g('orch').classList.remove('on');
+    g('olog').innerHTML = '';
+    g('alog').innerHTML = '';
+    n = 0; g('acnt').textContent = '0 events'; g('se').textContent = '0';
+    pct(0);
+    g('spill').className = 'spill'; g('spill').textContent = '● Awaiting Trigger';
+    g('sum').style.display = 'none';
+    g('st').textContent = '0s';
+    g('btnGo').disabled = false;
+    g('btnRst').style.display = 'none';
+    running = false;
+  }
+
+  g('btnGo').addEventListener('click', run);
+  g('btnRst').addEventListener('click', reset);
+})();
+</script>
+</body>
+</html>
